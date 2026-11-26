@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>OPA Atlas Style — Script 01 ($3,000 Hold Breakthrough)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-Medium.ttf") format("truetype");
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-SemiBold.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-Bold.ttf") format("truetype");
+        font-weight: 800;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-Bold.ttf") format("truetype");
+        font-weight: 900;
+        font-style: normal;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #070b14;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070b14;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      .vid-full {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      .vid-split-top {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 920px;
+        object-fit: cover;
+        object-position: center 24%;
+        z-index: 2;
+        border-bottom: 4px solid #1b6ef3;
+      }
+
+      /* Dead-Center Glow Captions (Atlas Signature Style) */
+      .cap-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 60;
+        padding: 0 56px;
+      }
+
+      .cap-layer.cap-split-pos {
+        align-items: flex-start;
+        padding-top: 855px;
+      }
+
+      .cap-layer.cap-screencast-pos {
+        align-items: flex-end;
+        padding-bottom: 245px;
+      }
+
+      .cap-text {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-weight: 900;
+        font-size: 74px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        text-align: center;
+        color: #ffffff;
+        text-shadow:
+          0 0 22px rgba(255, 255, 255, 0.85),
+          0 0 46px rgba(255, 255, 255, 0.45),
+          0 8px 24px rgba(0, 0, 0, 0.95),
+          0 2px 6px rgba(0, 0, 0, 1);
+      }
+
+      .cap-text .hl-red {
+        color: #ff4d4d;
+        text-shadow:
+          0 0 26px rgba(255, 77, 77, 0.95),
+          0 0 52px rgba(239, 68, 68, 0.65),
+          0 8px 24px rgba(0, 0, 0, 0.95);
+      }
+
+      .cap-text .hl-green {
+        color: #00e676;
+        text-shadow:
+          0 0 26px rgba(0, 230, 118, 0.95),
+          0 0 54px rgba(16, 185, 129, 0.65),
+          0 8px 24px rgba(0, 0, 0, 0.95);
+      }
+
+      .cap-text .hl-blue {
+        color: #4dc4ff;
+        text-shadow:
+          0 0 26px rgba(77, 196, 255, 0.95),
+          0 0 54px rgba(27, 110, 243, 0.75),
+          0 8px 24px rgba(0, 0, 0, 0.95);
+      }
+
+      .cap-tag {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-weight: 800;
+        font-style: italic;
+        font-size: 56px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-align: center;
+        color: #e2e8f0;
+        text-shadow:
+          0 0 20px rgba(77, 196, 255, 0.75),
+          0 6px 20px rgba(0, 0, 0, 0.95);
+      }
+
+      /* Top Context / Alert HUD Cards */
+      .hud-top-wrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 84px;
+        z-index: 35;
+        pointer-events: none;
+      }
+
+      .alert-banner {
+        width: 960px;
+        height: auto;
+        flex: 0 0 auto;
+        background: rgba(20, 14, 18, 0.94);
+        border: 2px solid #ef4444;
+        border-radius: 28px;
+        padding: 26px 34px;
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.85),
+          0 0 40px rgba(239, 68, 68, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .alert-left {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .alert-icon-box {
+        width: 78px;
+        height: 78px;
+        border-radius: 20px;
+        background: rgba(239, 68, 68, 0.2);
+        border: 2px solid #ef4444;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 42px;
+        font-weight: 900;
+        color: #ff4d4d;
+      }
+
+      .alert-title {
+        font-size: 26px;
+        font-weight: 800;
+        color: #fca5a5;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin: 0 0 6px 0;
+      }
+
+      .alert-main {
+        font-size: 42px;
+        font-weight: 900;
+        color: #ffffff;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      .alert-pill {
+        background: #ef4444;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 24px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      /* OPA Discovery HUD Banner */
+      .opa-hub-card {
+        width: 960px;
+        height: auto;
+        flex: 0 0 auto;
+        background: linear-gradient(135deg, rgba(11, 25, 64, 0.96), rgba(8, 16, 38, 0.96));
+        border: 2px solid #1b6ef3;
+        border-radius: 28px;
+        padding: 26px 34px;
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.85),
+          0 0 45px rgba(27, 110, 243, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .opa-logo-box {
+        width: 82px;
+        height: 82px;
+        border-radius: 22px;
+        background: rgba(27, 110, 243, 0.18);
+        border: 2px solid #4dc4ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .opa-badge-green {
+        background: rgba(16, 185, 129, 0.18);
+        border: 2px solid #10b981;
+        color: #00e676;
+        font-weight: 800;
+        font-size: 23px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .dot-green {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #00e676;
+        box-shadow: 0 0 12px #00e676;
+        display: inline-block;
+      }
+
+      /* Full Screencast Scene (21.38s - 25.18s) */
+      .screencast-scene {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 18%, #102a6b 0%, #070d1d 65%, #050811 100%);
+        z-index: 20;
+        padding: 88px 48px 64px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .sc-window {
+        width: 100%;
+        background: rgba(13, 21, 43, 0.94);
+        border: 2px solid rgba(77, 196, 255, 0.35);
+        border-radius: 32px;
+        padding: 36px;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      }
+
+      .sc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 28px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 28px;
+      }
+
+      .sc-brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .sc-title {
+        font-size: 34px;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0;
+      }
+
+      .sc-sub {
+        font-size: 22px;
+        font-weight: 600;
+        color: #94a3b8;
+        margin: 4px 0 0 0;
+      }
+
+      .sc-step-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .sc-step-row {
+        background: rgba(20, 32, 64, 0.85);
+        border: 2px solid rgba(77, 196, 255, 0.25);
+        border-radius: 22px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .sc-step-row.active-row {
+        border-color: #00e676;
+        background: rgba(16, 185, 129, 0.12);
+      }
+
+      .sc-step-label {
+        font-size: 24px;
+        font-weight: 600;
+        color: #94a3b8;
+        margin: 0 0 6px 0;
+      }
+
+      .sc-step-val {
+        font-size: 32px;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0;
+      }
+
+      .sc-btn-publish {
+        margin-top: 28px;
+        width: 100%;
+        background: linear-gradient(90deg, #1b6ef3 0%, #00c6ff 100%);
+        border-radius: 24px;
+        padding: 28px;
+        text-align: center;
+        font-size: 34px;
+        font-weight: 900;
+        color: #ffffff;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        box-shadow: 0 16px 44px rgba(27, 110, 243, 0.55);
+      }
+
+      /* Split-Screen Bottom UI (25.18s - 29.00s) */
+      .split-bottom-ui {
+        position: absolute;
+        left: 0;
+        top: 920px;
+        width: 1080px;
+        height: 1000px;
+        background: #0a1020;
+        z-index: 15;
+        padding: 40px 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .ads-table-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 18px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .ads-row {
+        background: rgba(17, 27, 51, 0.95);
+        border: 1.5px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 20px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .ads-row-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .ads-toggle {
+        width: 60px;
+        height: 34px;
+        border-radius: 999px;
+        background: #10b981;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 4px;
+      }
+
+      .ads-toggle-knob {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #ffffff;
+      }
+
+      .ads-name {
+        font-size: 27px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+      }
+
+      .ads-status-pill {
+        background: rgba(16, 185, 129, 0.18);
+        border: 1.5px solid #00e676;
+        color: #00e676;
+        font-size: 22px;
+        font-weight: 800;
+        padding: 8px 18px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ads-spend {
+        font-size: 28px;
+        font-weight: 800;
+        color: #4dc4ff;
+        margin: 0;
+      }
+
+      /* Shopify Order Notification Cards (Act 4: 31.30s - 36.04s) */
+      .notif-stack {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 84px;
+        gap: 16px;
+        z-index: 45;
+        pointer-events: none;
+      }
+
+      .shopify-card {
+        width: 960px;
+        height: auto;
+        flex: 0 0 auto;
+        background: rgba(15, 23, 42, 0.94);
+        border: 2px solid #00e676;
+        border-radius: 26px;
+        padding: 22px 30px;
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.85),
+          0 0 32px rgba(0, 230, 118, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .shop-left {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .shop-bag {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #00e676, #059669);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        font-weight: 900;
+        color: #04130c;
+      }
+
+      .shop-app {
+        font-size: 22px;
+        font-weight: 800;
+        color: #00e676;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0 0 4px 0;
+      }
+
+      .shop-desc {
+        font-size: 31px;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0;
+      }
+
+      .shop-amount {
+        font-size: 38px;
+        font-weight: 900;
+        color: #00e676;
+        margin: 0;
+      }
+
+      /* Live Revenue Badge in Act 5 (36.04s - 42.18s) */
+      .rev-proof-card {
+        width: 960px;
+        height: auto;
+        flex: 0 0 auto;
+        background: rgba(10, 19, 40, 0.94);
+        border: 2px solid #00e676;
+        border-radius: 28px;
+        padding: 26px 34px;
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.85),
+          0 0 40px rgba(0, 230, 118, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* Final CTA Proof Scene (42.18s - 46.50s) */
+      .cta-scene {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 25%, #163b96 0%, #081226 62%, #050914 100%);
+        z-index: 50;
+        padding: 110px 56px 96px 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .cta-hero-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .cta-mascot-ring {
+        width: 176px;
+        height: 176px;
+        border-radius: 44px;
+        background: rgba(27, 110, 243, 0.22);
+        border: 3px solid #4dc4ff;
+        box-shadow: 0 0 60px rgba(27, 110, 243, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+      }
+
+      .cta-headline {
+        font-size: 62px;
+        font-weight: 900;
+        color: #ffffff;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0 0 18px 0;
+        text-transform: uppercase;
+      }
+
+      .cta-subline {
+        font-size: 32px;
+        font-weight: 600;
+        color: #94a3b8;
+        margin: 0;
+        max-width: 860px;
+      }
+
+      .cta-metrics-card {
+        width: 960px;
+        background: rgba(13, 23, 48, 0.92);
+        border: 2px solid rgba(77, 196, 255, 0.4);
+        border-radius: 32px;
+        padding: 36px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+      }
+
+      .cta-metric-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .cta-stat-box {
+        background: rgba(20, 34, 68, 0.9);
+        border: 1.5px solid rgba(255, 255, 255, 0.1);
+        border-radius: 22px;
+        padding: 24px 28px;
+        width: 425px;
+      }
+
+      .cta-stat-label {
+        font-size: 22px;
+        font-weight: 700;
+        color: #94a3b8;
+        text-transform: uppercase;
+        margin: 0 0 8px 0;
+      }
+
+      .cta-stat-val {
+        font-size: 48px;
+        font-weight: 900;
+        color: #00e676;
+        margin: 0;
+      }
+
+      .cta-btn-box {
+        width: 960px;
+        background: linear-gradient(90deg, #1b6ef3 0%, #00d2ff 100%);
+        border-radius: 28px;
+        padding: 34px 40px;
+        text-align: center;
+        box-shadow:
+          0 20px 60px rgba(27, 110, 243, 0.65),
+          0 0 35px rgba(77, 196, 255, 0.45);
+      }
+
+      .cta-btn-text {
+        font-size: 44px;
+        font-weight: 900;
+        color: #ffffff;
+        margin: 0 0 8px 0;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .cta-btn-sub {
+        font-size: 26px;
+        font-weight: 700;
+        color: #e0f2fe;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="46.5"
+    >
+      <!-- ================================================================= -->
+      <!-- TRACK 0: INTERCUT 3D PIXAR VIDEO SHOTS (SHOT / REVERSE-SHOT)      -->
+      <!-- ================================================================= -->
+
+      <!-- Shot 1 (0.00 - 2.10s): Minh typing at night, door creaks, gasps & turns -->
+      <video
+        id="vid-shot-1"
+        class="clip vid-full"
+        src="assets/clips/1.mp4"
+        data-start="0"
+        data-duration="2.1"
+        data-media-start="0"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 2 (2.10 - 5.30s): Linh holds up iPhone warning ($3,000, campaign paused) -->
+      <video
+        id="vid-shot-2"
+        class="clip vid-full"
+        src="assets/clips/3.mp4"
+        data-start="2.1"
+        data-duration="3.2"
+        data-media-start="0.6"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 3 (5.30 - 8.45s): Minh defensive excuse (Wait, it's not what it looks like!) -->
+      <video
+        id="vid-shot-3"
+        class="clip vid-full"
+        src="assets/clips/2.mp4"
+        data-start="5.3"
+        data-duration="3.15"
+        data-media-start="0"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 4 (8.45 - 11.69s): Reverse-shot Linh ultimatum (You have 48 hours!) -->
+      <video
+        id="vid-shot-4"
+        class="clip vid-full"
+        src="assets/clips/3.mp4"
+        data-start="8.45"
+        data-duration="3.24"
+        data-media-start="3.8"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 5 (11.69 - 14.38s): Minh sighs heavily and holds his head in despair -->
+      <video
+        id="vid-shot-5"
+        class="clip vid-full"
+        src="assets/clips/1.mp4"
+        data-start="11.69"
+        data-duration="2.69"
+        data-media-start="3.7"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 6 (14.38 - 18.48s): OTS Minh red restricted screen -->
+      <video
+        id="vid-shot-6"
+        class="clip vid-full"
+        src="assets/clips/4.mp4"
+        data-start="14.38"
+        data-duration="4.1"
+        data-media-start="0"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 7 (18.48 - 21.38s): OTS Minh discovers OPA Enterprise Agency Accounts -->
+      <video
+        id="vid-shot-7"
+        class="clip vid-full"
+        src="assets/clips/4.mp4"
+        data-start="18.48"
+        data-duration="2.9"
+        data-media-start="4.1"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 9 (25.18 - 29.00s): 50/50 Split-Screen Top Half (Minh green glasses reflection) -->
+      <video
+        id="vid-shot-9-top"
+        class="clip vid-split-top"
+        src="assets/clips/2.mp4"
+        data-start="25.18"
+        data-duration="3.82"
+        data-media-start="3.22"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 10 (29.00 - 36.04s): Minh waiting with phone -> Shopify orders exploding -->
+      <video
+        id="vid-shot-10"
+        class="clip vid-full"
+        src="assets/clips/5.mp4"
+        data-start="29.0"
+        data-duration="7.04"
+        data-media-start="0"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- Shot 11 (36.04 - 42.18s): Morning vindication ($12,000! OPA enterprise accounts) -->
+      <video
+        id="vid-shot-11"
+        class="clip vid-full"
+        src="assets/clips/6.mp4"
+        data-start="36.04"
+        data-duration="6.14"
+        data-media-start="0.9"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <!-- ================================================================= -->
+      <!-- TRACK 1: HYBRID SAAS UI SCREENS, SPLIT-SCREEN & HUD OVERLAYS      -->
+      <!-- ================================================================= -->
+
+      <!-- UI 1 (2.10 - 5.30s): Payment on Hold / Campaign Paused Red Alert Banner -->
+      <div
+        id="ui-hold-alert"
+        class="clip hud-top-wrap"
+        data-start="2.1"
+        data-duration="3.2"
+        data-track-index="1"
+      >
+        <div id="ui-hold-card" class="alert-banner">
+          <div class="alert-left">
+            <div class="alert-icon-box">!</div>
+            <div>
+              <p class="alert-title">Meta Ads Billing · Alert</p>
+              <p class="alert-main">HOLD: -$3,000.00</p>
+            </div>
+          </div>
+          <div class="alert-pill">PAUSED</div>
+        </div>
+      </div>
+
+      <!-- UI 2 (14.38 - 18.48s): Personal Account Restricted Warning -->
+      <div
+        id="ui-restricted-alert"
+        class="clip hud-top-wrap"
+        data-start="14.38"
+        data-duration="4.1"
+        data-track-index="1"
+      >
+        <div id="ui-restricted-card" class="alert-banner">
+          <div class="alert-left">
+            <div class="alert-icon-box">✕</div>
+            <div>
+              <p class="alert-title">Backup Profile #02</p>
+              <p class="alert-main">ACCOUNT RESTRICTED</p>
+            </div>
+          </div>
+          <div class="alert-pill">DISABLED</div>
+        </div>
+      </div>
+
+      <!-- UI 3 (18.48 - 21.38s): OPA Enterprise Agency Hub Discovery Banner -->
+      <div
+        id="ui-opa-discovery"
+        class="clip hud-top-wrap"
+        data-start="18.48"
+        data-duration="2.9"
+        data-track-index="1"
+      >
+        <div id="ui-opa-disc-card" class="opa-hub-card">
+          <div class="alert-left">
+            <div class="opa-logo-box">
+              <svg viewBox="0 0 2000 2000" width="54" height="54">
+                <path
+                  fill="#4DC4FF"
+                  d="M 877.25 814.86 L 658.32 814.86 C 551.92 814.86 338.18 604.44 439.79 407.48 L 349.62 367.33 C 265.83 524.18 300.58 861.43 480 987.27 L 480 1235.56 A 397.24 397.24 0 0 0 877.25 1632.8 L 1122.76 1632.8 A 397.24 397.24 0 0 0 1520 1235.56 L 1520 987.27 C 1699.42 861.43 1734.17 524.18 1650.38 367.33 L 1560.21 407.48 C 1661.82 604.44 1448.08 814.86 1341.68 814.86 L 1122.76 814.86 L 1122.76 937.62 A 198.62 198.62 0 0 1 1321.38 1136.24 L 1321.38 1235.56 A 198.62 198.62 0 0 1 1122.76 1434.18 L 877.25 1434.18 A 198.62 198.62 0 0 1 678.62 1235.56 L 678.62 1136.24 A 198.62 198.62 0 0 1 877.25 937.62 Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="sc-sub" style="color: #4dc4ff; text-transform: uppercase">
+                OPA Enterprise Hub
+              </p>
+              <p class="alert-main">TIER-1 AGENCY ACCOUNTS</p>
+            </div>
+          </div>
+          <div class="opa-badge-green">
+            <span class="dot-green"></span>
+            ZERO HOLDS
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 8 / UI 4 (21.38 - 25.18s): 100% Real UI Screencast — OPA Hub 3-Click Launch -->
+      <section
+        id="ui-screencast-full"
+        class="clip screencast-scene"
+        data-start="21.38"
+        data-duration="3.8"
+        data-track-index="1"
+      >
+        <div id="sc-win-box" class="sc-window">
+          <div class="sc-header">
+            <div class="sc-brand">
+              <div class="opa-logo-box">
+                <svg viewBox="0 0 2000 2000" width="54" height="54">
+                  <path
+                    fill="#1B6EF3"
+                    d="M 877.25 814.86 L 658.32 814.86 C 551.92 814.86 338.18 604.44 439.79 407.48 L 349.62 367.33 C 265.83 524.18 300.58 861.43 480 987.27 L 480 1235.56 A 397.24 397.24 0 0 0 877.25 1632.8 L 1122.76 1632.8 A 397.24 397.24 0 0 0 1520 1235.56 L 1520 987.27 C 1699.42 861.43 1734.17 524.18 1650.38 367.33 L 1560.21 407.48 C 1661.82 604.44 1448.08 814.86 1341.68 814.86 L 1122.76 814.86 L 1122.76 937.62 A 198.62 198.62 0 0 1 1321.38 1136.24 L 1321.38 1235.56 A 198.62 198.62 0 0 1 1122.76 1434.18 L 877.25 1434.18 A 198.62 198.62 0 0 1 678.62 1235.56 L 678.62 1136.24 A 198.62 198.62 0 0 1 877.25 937.62 Z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <p class="sc-title">OPA Cloud Agency Console</p>
+                <p class="sc-sub">Instant Enterprise Provisioning · Whitelisted BM</p>
+              </div>
+            </div>
+            <div class="opa-badge-green">
+              <span class="dot-green"></span>
+              VERIFIED TIER-1
+            </div>
+          </div>
+
+          <div class="sc-step-grid">
+            <div id="sc-row-1" class="sc-step-row active-row">
+              <div>
+                <p class="sc-step-label">STEP 01 · SELECT AD ACCOUNT</p>
+                <p class="sc-step-val">OPA_Enterprise_US_#8842 (Pre-Verified)</p>
+              </div>
+              <div class="opa-badge-green">CONNECTED</div>
+            </div>
+
+            <div id="sc-row-2" class="sc-step-row active-row">
+              <div>
+                <p class="sc-step-label">STEP 02 · SPENDING CAP &amp; BILLING</p>
+                <p class="sc-step-val">Unlimited Daily Cap · Corporate Invoice Line</p>
+              </div>
+              <div class="opa-badge-green">∞ NO LIMIT</div>
+            </div>
+
+            <div id="sc-row-3" class="sc-step-row active-row">
+              <div>
+                <p class="sc-step-label">STEP 03 · IMPORT WINNING CAMPAIGN</p>
+                <p class="sc-step-val">10 Ad Sets · Pixel #4092 · Winning Creative</p>
+              </div>
+              <div class="opa-badge-green">10 / 10 READY</div>
+            </div>
+          </div>
+
+          <div id="sc-publish-btn" class="sc-btn-publish">
+            🚀 PUBLISH 10 AD SETS NOW — INSTANT APPROVAL
+          </div>
+        </div>
+
+        <div class="sc-window" style="padding: 28px 36px">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <div>
+              <p class="sc-step-label">ACCOUNT HEALTH SCORE</p>
+              <p class="sc-step-val" style="color: #00e676">99.8% Platinum Trust · 0 Payment Holds</p>
+            </div>
+            <div class="opa-badge-green">AUTO-PROTECTION ON</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UI 5 (25.18 - 29.00s): 50/50 Split-Screen Bottom Half — Live Ads Manager 10 Ad Sets Active -->
+      <section
+        id="ui-split-bottom"
+        class="clip split-bottom-ui"
+        data-start="25.18"
+        data-duration="3.82"
+        data-track-index="1"
+      >
+        <div class="ads-table-header">
+          <div>
+            <p class="sc-title" style="font-size: 30px">OPA Enterprise Ads Manager</p>
+            <p class="sc-sub" style="font-size: 20px">Campaign: Q4_Winning_Scale_OPA · 10 Ad Sets</p>
+          </div>
+          <div class="opa-badge-green">
+            <span class="dot-green"></span>
+            10/10 ACTIVE
+          </div>
+        </div>
+
+        <div id="adset-row-1" class="ads-row">
+          <div class="ads-row-left">
+            <div class="ads-toggle"><div class="ads-toggle-knob"></div></div>
+            <p class="ads-name">01 · Lookalike 1% Buyers_US</p>
+          </div>
+          <div class="ads-status-pill"><span class="dot-green"></span>ACTIVE</div>
+          <p class="ads-spend">$420/day · 4.8x ROAS</p>
+        </div>
+
+        <div id="adset-row-2" class="ads-row">
+          <div class="ads-row-left">
+            <div class="ads-toggle"><div class="ads-toggle-knob"></div></div>
+            <p class="ads-name">02 · Broad_Winning_Video_V2</p>
+          </div>
+          <div class="ads-status-pill"><span class="dot-green"></span>ACTIVE</div>
+          <p class="ads-spend">$650/day · 5.1x ROAS</p>
+        </div>
+
+        <div id="adset-row-3" class="ads-row">
+          <div class="ads-row-left">
+            <div class="ads-toggle"><div class="ads-toggle-knob"></div></div>
+            <p class="ads-name">03 · Retargeting_ATC_7Days</p>
+          </div>
+          <div class="ads-status-pill"><span class="dot-green"></span>ACTIVE</div>
+          <p class="ads-spend">$380/day · 6.2x ROAS</p>
+        </div>
+
+        <div id="adset-row-4" class="ads-row">
+          <div class="ads-row-left">
+            <div class="ads-toggle"><div class="ads-toggle-knob"></div></div>
+            <p class="ads-name">04–10 · High-Intent Stack (7 Sets)</p>
+          </div>
+          <div class="ads-status-pill"><span class="dot-green"></span>ACTIVE</div>
+          <p class="ads-spend">$1,550/day · 4.9x ROAS</p>
+        </div>
+      </section>
+
+      <!-- UI 6 (31.40 - 36.04s): Cascading Shopify Order Notifications in Act 4 -->
+      <div
+        id="ui-shopify-popups"
+        class="clip notif-stack"
+        data-start="31.4"
+        data-duration="4.64"
+        data-track-index="1"
+      >
+        <div id="shop-card-1" class="shopify-card">
+          <div class="shop-left">
+            <div class="shop-bag">S</div>
+            <div>
+              <p class="shop-app">Shopify · Just Now</p>
+              <p class="shop-desc">New Order #1042 · Express Checkout</p>
+            </div>
+          </div>
+          <p class="shop-amount">+$149.00</p>
+        </div>
+
+        <div id="shop-card-2" class="shopify-card">
+          <div class="shop-left">
+            <div class="shop-bag">S</div>
+            <div>
+              <p class="shop-app">Shopify · 12s ago</p>
+              <p class="shop-desc">New Order #1043 · Bundle 2x Pack</p>
+            </div>
+          </div>
+          <p class="shop-amount">+$289.50</p>
+        </div>
+
+        <div id="shop-card-3" class="shopify-card">
+          <div class="shop-left">
+            <div class="shop-bag">S</div>
+            <div>
+              <p class="shop-app">Shopify Live Spike · 1 Hour</p>
+              <p class="shop-desc">30 Orders Completed · 0 Ad Drops</p>
+            </div>
+          </div>
+          <p class="shop-amount">+$4,280.00</p>
+        </div>
+      </div>
+
+      <!-- UI 7 (36.04 - 42.18s): Act 5 Morning 48-Hour Revenue Proof Banner ($12,450) -->
+      <div
+        id="ui-morning-proof"
+        class="clip hud-top-wrap"
+        data-start="36.04"
+        data-duration="6.14"
+        data-track-index="1"
+      >
+        <div id="ui-morning-card" class="rev-proof-card">
+          <div class="alert-left">
+            <div class="opa-logo-box" style="border-color: #00e676; background: rgba(0, 230, 118, 0.15)">
+              <svg viewBox="0 0 2000 2000" width="54" height="54">
+                <path
+                  fill="#00E676"
+                  d="M 877.25 814.86 L 658.32 814.86 C 551.92 814.86 338.18 604.44 439.79 407.48 L 349.62 367.33 C 265.83 524.18 300.58 861.43 480 987.27 L 480 1235.56 A 397.24 397.24 0 0 0 877.25 1632.8 L 1122.76 1632.8 A 397.24 397.24 0 0 0 1520 1235.56 L 1520 987.27 C 1699.42 861.43 1734.17 524.18 1650.38 367.33 L 1560.21 407.48 C 1661.82 604.44 1448.08 814.86 1341.68 814.86 L 1122.76 814.86 L 1122.76 937.62 A 198.62 198.62 0 0 1 1321.38 1136.24 L 1321.38 1235.56 A 198.62 198.62 0 0 1 1122.76 1434.18 L 877.25 1434.18 A 198.62 198.62 0 0 1 678.62 1235.56 L 678.62 1136.24 A 198.62 198.62 0 0 1 877.25 937.62 Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="shop-app">48-Hour Recovery · OPA Enterprise Account</p>
+              <p class="alert-main" style="color: #00e676">REVENUE: $12,450.00</p>
+            </div>
+          </div>
+          <div class="opa-badge-green">4.9x ROAS</div>
+        </div>
+      </div>
+
+      <!-- Shot 12 / UI 8 (42.18 - 46.50s): Atlas-Style End Card & Live Proof CTA -->
+      <section
+        id="ui-cta-endcard"
+        class="clip cta-scene"
+        data-start="42.18"
+        data-duration="4.32"
+        data-track-index="1"
+      >
+        <div id="cta-top" class="cta-hero-box">
+          <div class="cta-mascot-ring">
+            <svg viewBox="0 0 2000 2000" width="116" height="116">
+              <path
+                fill="#4DC4FF"
+                d="M 877.25 814.86 L 658.32 814.86 C 551.92 814.86 338.18 604.44 439.79 407.48 L 349.62 367.33 C 265.83 524.18 300.58 861.43 480 987.27 L 480 1235.56 A 397.24 397.24 0 0 0 877.25 1632.8 L 1122.76 1632.8 A 397.24 397.24 0 0 0 1520 1235.56 L 1520 987.27 C 1699.42 861.43 1734.17 524.18 1650.38 367.33 L 1560.21 407.48 C 1661.82 604.44 1448.08 814.86 1341.68 814.86 L 1122.76 814.86 L 1122.76 937.62 A 198.62 198.62 0 0 1 1321.38 1136.24 L 1321.38 1235.56 A 198.62 198.62 0 0 1 1122.76 1434.18 L 877.25 1434.18 A 198.62 198.62 0 0 1 678.62 1235.56 L 678.62 1136.24 A 198.62 198.62 0 0 1 877.25 937.62 Z"
+              />
+            </svg>
+          </div>
+          <h1 class="cta-headline">STOP LOSING WINNING ADS TO ACCOUNT BANS</h1>
+          <p class="cta-subline">
+            Scale smoothly on Tier-1 OPA Enterprise Agency Accounts with pre-verified billing &amp; zero payment holds.
+          </p>
+        </div>
+
+        <div id="cta-mid" class="cta-metrics-card">
+          <div class="ads-table-header">
+            <p class="sc-title" style="font-size: 28px">OPA Enterprise Scaling Benchmark</p>
+            <div class="opa-badge-green">
+              <span class="dot-green"></span>
+              5-MIN SETUP
+            </div>
+          </div>
+          <div class="cta-metric-row">
+            <div class="cta-stat-box">
+              <p class="cta-stat-label">DAILY SPEND LIMIT</p>
+              <p class="cta-stat-val">UNLIMITED</p>
+            </div>
+            <div class="cta-stat-box">
+              <p class="cta-stat-label">48H SCALED REVENUE</p>
+              <p class="cta-stat-val">$12,450+</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="cta-bot" class="cta-btn-box">
+          <p class="cta-btn-text">VISIT OPA.AGENCY · COMMENT "OPA"</p>
+          <p class="cta-btn-sub">Get Your Verified Enterprise Ad Account in 5 Minutes</p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TRACK 2: ATLAS DEAD-CENTER GLOW CAPTIONS (1-3 WORDS ALL CAPS)     -->
+      <!-- ================================================================= -->
+
+      <!-- Shot 1 captions (0.00 - 2.10s) -->
+      <div id="cap-01" class="clip cap-layer" data-start="0.15" data-duration="1.15" data-track-index="2">
+        <p class="cap-tag">*2:00 AM*</p>
+      </div>
+      <div id="cap-02" class="clip cap-layer" data-start="1.3" data-duration="0.8" data-track-index="2">
+        <p class="cap-tag">*GASP*</p>
+      </div>
+
+      <!-- Shot 2 captions: Linh ($3,000, Minh? And the entire ad campaign just paused?) -->
+      <div id="cap-03" class="clip cap-layer" data-start="2.2" data-duration="1.05" data-track-index="2">
+        <p class="cap-text"><span class="hl-red">$3,000,</span> MINH?!</p>
+      </div>
+      <div id="cap-04" class="clip cap-layer" data-start="3.25" data-duration="1.0" data-track-index="2">
+        <p class="cap-text">THE ENTIRE</p>
+      </div>
+      <div id="cap-05" class="clip cap-layer" data-start="4.25" data-duration="1.05" data-track-index="2">
+        <p class="cap-text">CAMPAIGN <span class="hl-red">PAUSED?!</span></p>
+      </div>
+
+      <!-- Shot 3 captions: Minh (Wait, it's not what it looks like! I put it into the winning campaign!) -->
+      <div id="cap-06" class="clip cap-layer" data-start="5.3" data-duration="0.55" data-track-index="2">
+        <p class="cap-text">WAIT—</p>
+      </div>
+      <div id="cap-07" class="clip cap-layer" data-start="5.85" data-duration="1.15" data-track-index="2">
+        <p class="cap-text">IT'S NOT WHAT IT LOOKS LIKE!</p>
+      </div>
+      <div id="cap-08" class="clip cap-layer" data-start="7.0" data-duration="0.7" data-track-index="2">
+        <p class="cap-text">I PUT IT INTO</p>
+      </div>
+      <div id="cap-09" class="clip cap-layer" data-start="7.7" data-duration="0.75" data-track-index="2">
+        <p class="cap-text">THE <span class="hl-green">WINNING</span> CAMPAIGN!</p>
+      </div>
+
+      <!-- Shot 4 captions: Linh (You have 48 hours to fix those ads or we miss our entire launch!) -->
+      <div id="cap-10" class="clip cap-layer" data-start="8.65" data-duration="0.95" data-track-index="2">
+        <p class="cap-text">YOU HAVE <span class="hl-red">48 HOURS</span></p>
+      </div>
+      <div id="cap-11" class="clip cap-layer" data-start="9.6" data-duration="0.95" data-track-index="2">
+        <p class="cap-text">TO FIX THOSE ADS</p>
+      </div>
+      <div id="cap-12" class="clip cap-layer" data-start="10.55" data-duration="1.14" data-track-index="2">
+        <p class="cap-text">OR WE MISS <span class="hl-red">OUR LAUNCH!</span></p>
+      </div>
+
+      <!-- Shot 5 captions: Minh sighs & despairs -->
+      <div id="cap-13" class="clip cap-layer" data-start="11.75" data-duration="1.25" data-track-index="2">
+        <p class="cap-tag">*HEAVY SIGH*</p>
+      </div>
+      <div id="cap-14" class="clip cap-layer" data-start="13.0" data-duration="1.38" data-track-index="2">
+        <p class="cap-tag">*48 HOURS LEFT...*</p>
+      </div>
+
+      <!-- Shot 6 captions: Minh (Backup profile restricted. Maybe scaling on personal accounts really is impossible.) -->
+      <div id="cap-15" class="clip cap-layer" data-start="14.4" data-duration="1.35" data-track-index="2">
+        <p class="cap-text">BACKUP PROFILE <span class="hl-red">RESTRICTED.</span></p>
+      </div>
+      <div id="cap-16" class="clip cap-layer" data-start="16.1" data-duration="1.15" data-track-index="2">
+        <p class="cap-text">MAYBE SCALING ON</p>
+      </div>
+      <div id="cap-17" class="clip cap-layer" data-start="17.25" data-duration="1.23" data-track-index="2">
+        <p class="cap-text">PERSONAL ACCOUNTS IS <span class="hl-red">IMPOSSIBLE.</span></p>
+      </div>
+
+      <!-- Shot 7 captions: Minh (Enterprise agency accounts? Okay, let's test this.) -->
+      <div id="cap-18" class="clip cap-layer" data-start="18.65" data-duration="1.45" data-track-index="2">
+        <p class="cap-text"><span class="hl-blue">ENTERPRISE AGENCY</span> ACCOUNTS?</p>
+      </div>
+      <div id="cap-19" class="clip cap-layer" data-start="20.1" data-duration="1.28" data-track-index="2">
+        <p class="cap-text">OKAY, LET'S <span class="hl-green">TEST THIS.</span></p>
+      </div>
+
+      <!-- Shot 8 captions: Screencast UI action tags -->
+      <div id="cap-20" class="clip cap-layer cap-screencast-pos" data-start="21.45" data-duration="1.25" data-track-index="2">
+        <p class="cap-text"><span class="hl-blue">*CONNECTING OPA HUB*</span></p>
+      </div>
+      <div id="cap-21" class="clip cap-layer cap-screencast-pos" data-start="22.7" data-duration="1.25" data-track-index="2">
+        <p class="cap-text"><span class="hl-green">NO SPEND LIMIT</span></p>
+      </div>
+      <div id="cap-22" class="clip cap-layer cap-screencast-pos" data-start="23.95" data-duration="1.23" data-track-index="2">
+        <p class="cap-text">PUBLISH 10 AD SETS!</p>
+      </div>
+
+      <!-- Shot 9 captions: Split-Screen (Approved in 5 minutes? All 10 ad sets are active and spending smoothly.) -->
+      <div id="cap-23" class="clip cap-layer cap-split-pos" data-start="25.3" data-duration="1.35" data-track-index="2">
+        <p class="cap-text">APPROVED IN <span class="hl-green">5 MINUTES?!</span></p>
+      </div>
+      <div id="cap-24" class="clip cap-layer cap-split-pos" data-start="26.65" data-duration="1.15" data-track-index="2">
+        <p class="cap-text">ALL <span class="hl-green">10 AD SETS</span> ACTIVE</p>
+      </div>
+      <div id="cap-25" class="clip cap-layer cap-split-pos" data-start="27.8" data-duration="1.2" data-track-index="2">
+        <p class="cap-text">SPENDING <span class="hl-green">SMOOTHLY!</span></p>
+      </div>
+
+      <!-- Shot 10 captions: Minh phone breakthrough (Please work. 40 hours left. Wait, no way! That's an order! Another one? 30 orders in one hour? Let's go!) -->
+      <div id="cap-26" class="clip cap-layer" data-start="29.05" data-duration="1.1" data-track-index="2">
+        <p class="cap-text">PLEASE WORK...</p>
+      </div>
+      <div id="cap-27" class="clip cap-layer" data-start="30.15" data-duration="1.15" data-track-index="2">
+        <p class="cap-text"><span class="hl-red">40 HOURS</span> LEFT.</p>
+      </div>
+      <div id="cap-28" class="clip cap-layer" data-start="31.3" data-duration="0.95" data-track-index="2">
+        <p class="cap-text">WAIT— <span class="hl-green">NO WAY!</span></p>
+      </div>
+      <div id="cap-29" class="clip cap-layer" data-start="32.25" data-duration="0.9" data-track-index="2">
+        <p class="cap-text">THAT'S <span class="hl-green">AN ORDER!</span></p>
+      </div>
+      <div id="cap-30" class="clip cap-layer" data-start="33.15" data-duration="0.9" data-track-index="2">
+        <p class="cap-text">ANOTHER ONE?!</p>
+      </div>
+      <div id="cap-31" class="clip cap-layer" data-start="34.05" data-duration="1.35" data-track-index="2">
+        <p class="cap-text"><span class="hl-green">30 ORDERS</span> IN 1 HOUR?!</p>
+      </div>
+      <div id="cap-32" class="clip cap-layer" data-start="35.4" data-duration="0.64" data-track-index="2">
+        <p class="cap-text"><span class="hl-green">LET'S GO!</span></p>
+      </div>
+
+      <!-- Shot 11 captions: Morning resolution (Wait, $12,000? Is that real? Real. OPA gave us the enterprise accounts, I just scaled the ads.) -->
+      <div id="cap-33" class="clip cap-layer" data-start="36.1" data-duration="1.75" data-track-index="2">
+        <p class="cap-text">WAIT... <span class="hl-green">$12,000?!</span></p>
+      </div>
+      <div id="cap-34" class="clip cap-layer" data-start="37.85" data-duration="1.1" data-track-index="2">
+        <p class="cap-text">IS THAT REAL?!</p>
+      </div>
+      <div id="cap-35" class="clip cap-layer" data-start="38.95" data-duration="0.55" data-track-index="2">
+        <p class="cap-text"><span class="hl-green">REAL.</span></p>
+      </div>
+      <div id="cap-36" class="clip cap-layer" data-start="39.5" data-duration="1.45" data-track-index="2">
+        <p class="cap-text"><span class="hl-blue">OPA</span> ENTERPRISE ACCOUNTS</p>
+      </div>
+      <div id="cap-37" class="clip cap-layer" data-start="40.95" data-duration="1.23" data-track-index="2">
+        <p class="cap-text">I JUST <span class="hl-green">SCALED THE ADS.</span></p>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TRACK 3 & 4: SOUND DESIGN (DUCKED BGM BED + PUNCHY UI/ORDER SFX)  -->
+      <!-- ================================================================= -->
+
+      <!-- Ducked Synth BGM Bed across full 46.5s video -->
+      <audio
+        id="bgm-bed"
+        class="clip"
+        src="assets/audio/bgm.wav"
+        data-start="0"
+        data-duration="46.5"
+        data-track-index="3"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.22},{"t":18.4,"v":0.25},{"t":21.38,"v":0.55},{"t":25.18,"v":0.28},{"t":42.18,"v":0.65},{"t":46.0,"v":0.65},{"t":46.5,"v":0}]}]}'
+      ></audio>
+
+      <!-- Red Alert Beeps -->
+      <audio
+        id="sfx-alert-1"
+        class="clip"
+        src="assets/audio/alert.wav"
+        data-start="2.12"
+        data-duration="0.45"
+        data-track-index="4"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfx-alert-2"
+        class="clip"
+        src="assets/audio/alert.wav"
+        data-start="14.4"
+        data-duration="0.45"
+        data-track-index="4"
+        data-volume="0.5"
+      ></audio>
+
+      <!-- UI Transitions & Clicks -->
+      <audio
+        id="sfx-whoosh-opa"
+        class="clip"
+        src="assets/audio/whoosh.wav"
+        data-start="18.48"
+        data-duration="0.28"
+        data-track-index="5"
+        data-volume="0.65"
+      ></audio>
+      <audio
+        id="sfx-click-1"
+        class="clip"
+        src="assets/audio/click.wav"
+        data-start="21.6"
+        data-duration="0.06"
+        data-track-index="5"
+        data-volume="0.8"
+      ></audio>
+      <audio
+        id="sfx-click-2"
+        class="clip"
+        src="assets/audio/click.wav"
+        data-start="22.7"
+        data-duration="0.06"
+        data-track-index="5"
+        data-volume="0.8"
+      ></audio>
+      <audio
+        id="sfx-click-3"
+        class="clip"
+        src="assets/audio/click.wav"
+        data-start="23.9"
+        data-duration="0.06"
+        data-track-index="5"
+        data-volume="0.85"
+      ></audio>
+      <audio
+        id="sfx-whoosh-split"
+        class="clip"
+        src="assets/audio/whoosh.wav"
+        data-start="25.18"
+        data-duration="0.28"
+        data-track-index="5"
+        data-volume="0.65"
+      ></audio>
+
+      <!-- Shopify Cha-Ching Order Bell Cascade -->
+      <audio
+        id="sfx-chime-1"
+        class="clip"
+        src="assets/audio/chime.wav"
+        data-start="31.4"
+        data-duration="0.65"
+        data-track-index="6"
+        data-volume="0.75"
+      ></audio>
+      <audio
+        id="sfx-chime-2"
+        class="clip"
+        src="assets/audio/chime.wav"
+        data-start="32.9"
+        data-duration="0.65"
+        data-track-index="6"
+        data-volume="0.8"
+      ></audio>
+      <audio
+        id="sfx-chime-3"
+        class="clip"
+        src="assets/audio/chime.wav"
+        data-start="34.0"
+        data-duration="0.65"
+        data-track-index="6"
+        data-volume="0.85"
+      ></audio>
+      <audio
+        id="sfx-chime-4"
+        class="clip"
+        src="assets/audio/chime.wav"
+        data-start="36.1"
+        data-duration="0.65"
+        data-track-index="6"
+        data-volume="0.7"
+      ></audio>
+      <audio
+        id="sfx-whoosh-cta"
+        class="clip"
+        src="assets/audio/whoosh.wav"
+        data-start="42.18"
+        data-duration="0.28"
+        data-track-index="5"
+        data-volume="0.7"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Top HUD Alert Cards pop-in
+      tl.fromTo(
+        "#ui-hold-card",
+        { y: -50, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" },
+        2.12
+      );
+
+      tl.fromTo(
+        "#ui-restricted-card",
+        { y: -50, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" },
+        14.4
+      );
+
+      tl.fromTo(
+        "#ui-opa-disc-card",
+        { y: -50, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" },
+        18.5
+      );
+
+      // Screencast 3-step staggered reveal (21.38s - 25.18s)
+      tl.fromTo(
+        "#sc-win-box",
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" },
+        21.4
+      );
+      tl.fromTo(
+        "#sc-row-1",
+        { x: -30, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.25, ease: "power2.out" },
+        21.6
+      );
+      tl.fromTo(
+        "#sc-row-2",
+        { x: -30, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.25, ease: "power2.out" },
+        22.65
+      );
+      tl.fromTo(
+        "#sc-row-3",
+        { x: -30, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.25, ease: "power2.out" },
+        23.5
+      );
+      tl.fromTo(
+        "#sc-publish-btn",
+        { scale: 0.9, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.8)" },
+        23.95
+      );
+
+      // Split-screen bottom ad sets stagger in (25.18s - 29.00s)
+      tl.fromTo(
+        "#adset-row-1",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+        25.3
+      );
+      tl.fromTo(
+        "#adset-row-2",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+        25.5
+      );
+      tl.fromTo(
+        "#adset-row-3",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+        25.7
+      );
+      tl.fromTo(
+        "#adset-row-4",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+        25.9
+      );
+
+      // Shopify order notifications cascade (31.40s - 36.04s)
+      tl.fromTo(
+        "#shop-card-1",
+        { y: -40, opacity: 0, scale: 0.9 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.7)" },
+        31.42
+      );
+      tl.fromTo(
+        "#shop-card-2",
+        { y: -40, opacity: 0, scale: 0.9 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.7)" },
+        32.9
+      );
+      tl.fromTo(
+        "#shop-card-3",
+        { y: -40, opacity: 0, scale: 0.9 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" },
+        34.02
+      );
+
+      // Morning 48-hour revenue proof banner (36.04s)
+      tl.fromTo(
+        "#ui-morning-card",
+        { y: -50, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" },
+        36.08
+      );
+
+      // Final CTA End Card animation (42.18s - 46.50s)
+      tl.fromTo(
+        "#cta-top",
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" },
+        42.22
+      );
+      tl.fromTo(
+        "#cta-mid",
+        { scale: 0.92, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" },
+        42.45
+      );
+      tl.fromTo(
+        "#cta-bot",
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.7)" },
+        42.7
+      );
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

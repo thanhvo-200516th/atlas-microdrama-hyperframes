@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / HyperFrames caches
+node_modules/
+.hyperframes/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Scratch & rendered video outputs
+scratch/
+tmp/
+*.tmp
+*.mp4
+*.mov
